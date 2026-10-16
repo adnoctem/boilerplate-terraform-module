@@ -17,6 +17,22 @@ Assert observable behavior and compatibility guarantees instead of repeating imp
 Keep generated provider coverage in `docs/SCHEMA.md` once the module is implemented.
 Use the Formr commands in [UPGRADING.md](UPGRADING.md) to regenerate and check the report.
 
+## Documentation style
+
+Use a plain Markdown title, a short purpose statement, Usage, Examples, and module-specific
+configuration/lifecycle notes, followed by generated reference tables and Contributing, Authors,
+and License. Avoid images, badges, HTML headers, and generated HTML anchors in READMEs.
+
+Usage must be a small, complete module configuration that differs from the basic example. Declare
+required inputs and referenced resources; do not use ellipses or undefined references. Avoid routine
+provider setup tutorials. Explain provider configuration only when a non-obvious provider or unusual
+connection settings are essential. Keep provider blocks in example `versions.tf` files.
+
+Describe use cases instead of recipes for unrelated applications. The full example must show every
+input and nested field, with alternatives and prerequisites explained. Use separate configurations
+where settings are mutually exclusive or installation stages require separate plans. Keep examples
+runnable; do not combine incompatible settings just to list them.
+
 ## Continuous integration and releases
 
 Testing and Super-Linter run independently on pushes and pull requests targeting `main` or `next`.
