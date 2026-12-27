@@ -47,7 +47,10 @@ Manual Release runs may omit the SHA to release the selected branch head; use a 
 
 Semantic Release uses `.releaserc` and conventional commits to publish release notes, tags,
 and the changelog. Configure repository rules to allow its authorized release writes.
-Finish replacing template placeholders and add meaningful module tests before enabling releases.
+Until the first version exists, a successful push publishes nothing. Replace the placeholders and
+add meaningful module tests before running Release manually on `main` with `bootstrap` to publish
+`0.1.0`. Afterward, the selected branch must contain a version tag. During 0.x, fixes release a patch
+and features and breaking changes release a minor version.
 
 ## Commit Message Format
 

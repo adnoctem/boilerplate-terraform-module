@@ -12,7 +12,8 @@ Update the module version and run `terraform init -upgrade` (or `tofu init -upgr
 Review the plan before applying it. Child module lock files do not constrain the consuming root configuration.
 
 Document changes to minimum engine/provider versions, input types and defaults, outputs,
-resource addresses, and map keys. Use a major release for incompatible changes.
+resource addresses, and map keys. During 0.x, mark incompatible changes with a `BREAKING CHANGE:` footer and release a minor version.
+From 1.0.0 onward, use a major release for incompatible changes.
 Provide `moved` blocks or explicit migration instructions when resource addresses change.
 Unknown object properties may be discarded by Terraform's object conversion; verify property
 names against the generated input documentation.
