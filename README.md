@@ -58,7 +58,8 @@ run live acceptance separately.
 Generate README reference tables with the existing terraform-docs configuration. It includes
 Requirements, Providers, Resources, Inputs, and Outputs, and disables HTML anchors. Generate provider
 coverage with `formr schema . -o docs/SCHEMA.md` and check it with `formr check . --report docs/SCHEMA.md`.
-Link the report once it exists; the empty boilerplate deliberately ships no `SCHEMA.md`.
+Describe ownership and omissions in the [architecture guide](docs/ARCHITECTURE.md). Link it next to the generated
+schema report once the report exists. This template ships without `SCHEMA.md`.
 Remove this initialization section from the finished module.
 
 <!-- BEGIN_TF_DOCS -->

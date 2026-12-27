@@ -65,7 +65,7 @@ A person has to be able to read and audit everything here.
 
 - The root holds the public module in `main.tf`, `variables.tf`, `outputs.tf` and `versions.tf`. Add `locals.tf` as needed.
 - `.github/` holds CI, linter settings, dependency updates, ownership and issue templates.
-- `docs/` holds contributor and upgrade guidance, planned work and the generated provider report once available.
+- `docs/` holds contributor and upgrade guidance, planned work, resource ownership in `ARCHITECTURE.md` and the generated `SCHEMA.md` once available.
 - `examples/basic/` shows a minimal scenario. `examples/full/` covers every input and explains incompatible alternatives.
 - `modules/` holds optional child modules. Their examples belong under `examples/modules/`.
 - `tests/` holds native `.tftest.hcl` files, shared setup in `setup/` and any dedicated configurations in `fixtures/`.
