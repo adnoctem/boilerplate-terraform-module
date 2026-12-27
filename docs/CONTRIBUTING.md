@@ -2,7 +2,7 @@
 
 ## Development checks
 
-Install Terraform or OpenTofu, pre-commit, terraform-docs, and TFLint, then run
+Install Terraform and OpenTofu, Bun, pre-commit, terraform-docs, and TFLint, then run
 `pre-commit install` and `pre-commit run --all-files`.
 The hooks format Terraform, regenerate root-module documentation, validate configurations,
 and check workflows, spelling, Markdown, and secrets. Shared configuration lives in `.github/linters/`.
@@ -36,7 +36,7 @@ runnable; do not combine incompatible settings just to list them.
 ## Continuous integration and releases
 
 Testing and Super-Linter run independently on pushes and pull requests targeting `main` or `next`.
-Both also support manual dispatch. Testing validates the engine matrix and runs TFLint;
+Both also support manual dispatch. Testing runs the full pre-commit gate and TFLint before the engine matrix;
 after its own checks pass on a push, it dispatches the standalone Release workflow with the tested SHA.
 Super-Linter does not gate that dispatch. Release rejects a tested SHA if the branch has advanced.
 
