@@ -51,13 +51,9 @@ Put optional child modules in `modules/`, native tests in `tests/*.tftest.hcl`, 
 Git before running discovery commands locally. There are no resource implementations or test cases in
 this template. Add behavioral tests before enabling releases.
 
-The starting CI matrix covers Terraform 1.7.5/1.16.6 and OpenTofu 1.8.8/1.13.1. Adjust requirements and
-the matrix for the chosen provider. Keep native tests credential-free, using mock cloud providers;
-run live acceptance separately.
-
-Generate README reference tables with the existing terraform-docs configuration. It includes
-Requirements, Providers, Resources, Inputs, and Outputs, and disables HTML anchors. Generate provider
-coverage with `formr schema . -o docs/SCHEMA.md` and check it with `formr check . --report docs/SCHEMA.md`.
+Follow the [development checks](docs/CONTRIBUTING.md#development-checks) to adjust the engine matrix,
+test the module and generate the schema report and README tables. The terraform-docs configuration includes
+Requirements, Providers, Resources, Inputs and Outputs and disables HTML anchors.
 Describe ownership and omissions in the [architecture guide](docs/ARCHITECTURE.md). Link it next to the generated
 schema report once the report exists. This template ships without `SCHEMA.md`.
 Remove this initialization section from the finished module.
@@ -67,8 +63,8 @@ Remove this initialization section from the finished module.
 
 ## Contributing
 
-See [CONTRIBUTING.md](docs/CONTRIBUTING.md) for local checks and contribution guidelines, and
-[UPGRADING.md](docs/UPGRADING.md) for compatibility and acceptance checks.
+Read the [upgrade guide](docs/UPGRADING.md) before changing versions.
+See the [contribution guide](docs/CONTRIBUTING.md#development-checks) for development checks and live acceptance.
 
 ## Authors
 

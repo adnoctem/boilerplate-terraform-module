@@ -1,60 +1,33 @@
-# Upgrade guide
+# Upgrading `terraform-PROVIDER-MODULE`
 
-Before the first release, replace this template guidance with the module's actual
-engine/provider requirements, compatibility decisions, and migration instructions.
-The starting test matrix covers Terraform 1.7.5/1.16.6 and OpenTofu 1.8.8/1.13.1.
-These are module compatibility targets; confirm that the selected providers support them.
+State the Terraform, OpenTofu and provider version requirements of the current release in one sentence.
 
-## Before upgrading
+## Before you upgrade
 
-Back up the consuming root configuration's state and commit its dependency lock file.
-Update the module version and run `terraform init -upgrade` (or `tofu init -upgrade`).
-Review the plan before applying it. Child module lock files do not constrain the consuming root configuration.
+1. Back up the state of the root configuration that calls the module.
+2. Commit its `.terraform.lock.hcl`. A child module's lock file does not constrain the root.
+3. Change the module version in the root configuration.
+4. Run `terraform init -upgrade` or `tofu init -upgrade`.
+5. Run `terraform plan` or `tofu plan`. Review the plan and the lock file changes before applying anything.
 
-Document changes to minimum engine/provider versions, input types and defaults, outputs,
-resource addresses, and map keys. During 0.x, mark incompatible changes with a `BREAKING CHANGE:` footer and release a minor version.
-From 1.0.0 onward, use a major release for incompatible changes.
-Provide `moved` blocks or explicit migration instructions when resource addresses change.
-Unknown object properties may be discarded by Terraform's object conversion; verify property
-names against the generated input documentation.
+Check property names against the documented inputs. Terraform can silently discard
+unknown properties when converting a value to an object.
 
-Explain which changes can replace resources and how users should handle them.
-Preserve existing resource names and caller-supplied map keys where possible.
+Add any checks specific to this module. If no release has required changes, say so here and omit the example sections below.
 
-## Checks
+## From v1 to v2
 
-Run `terraform init -backend=false`, `terraform validate`, and `terraform test`,
-or the equivalent `tofu` commands. Initialize and validate examples, child modules,
-and test helpers separately. CI discovers these directories from tracked Terraform files.
+Replace this example with the actual versions from the tags and changelog. Put the newest transition first.
+Include a minor or patch release only when callers need to change or check something.
 
-Native tests belong in `tests/*.tftest.hcl`; shared setup belongs in `tests/setup/main.tf`.
-Mock cloud providers to avoid creating infrastructure. Real local providers may be used to
-check rendering and transformations without cloud credentials.
+| Before               | After                        |
+| -------------------- | ---------------------------- |
+| Old value or address | Replacement value or address |
 
-Before a production release, exercise creation, a second no-change plan, updates, and teardown
-in a disposable account or project. Mocks do not verify live API behavior, quotas, or capacity.
+Explain what callers must change, which differences to expect in the plan and which changes should stop the upgrade.
+Say when the steps have not been tested on live resources.
 
-## Provider coverage maintenance
+## Taking over existing resources
 
-With the module initialized, run `formr schema . -o docs/SCHEMA.md` to generate the
-coverage report, then `formr check . --report docs/SCHEMA.md` to check for drift.
-Use the same engine and provider selections recorded in the report's provenance.
-No `SCHEMA.md` is included in this boilerplate; generate it for each implemented module.
-
-Review provider-level settings and every resource/data-source property, including nested blocks,
-computed attributes, and outputs. Make supported configurable properties accessible through the
-module interface and document intentional omissions, fixed values, and Terraform lifecycle limitations.
-Keep provider credentials in the caller's provider configuration.
-
-The current default Formr policy checks inventory completeness and unresolved analysis.
-Strict interface coverage and exception annotations are not yet implemented, so a passing default
-check does not approve omitted fields. Review mappings and defaults alongside the generated report.
-
-Regenerate README inputs and outputs with
-`terraform-docs -c .github/linters/.terraform-docs.yml .`.
-
-## Module changes
-
-Replace this section for each release with concrete input/output changes, deprecations,
-provider behavior changes, and migration examples. Include compatibility tests for behavior
-that existing callers depend on.
+Keep this section only if the module has specific import instructions. Give the resource addresses, import IDs,
+order of operations and expected plan. Say whether anyone has tested the steps on live resources.
